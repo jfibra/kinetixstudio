@@ -7,9 +7,9 @@ import { Menu, X } from "lucide-react";
 
 const NAV = [
   { label: "Home", href: "/" },
-  { label: "Showcase", href: "/work" },
-  { label: "Services", href: "/services" },
   { label: "About", href: "/about" },
+  { label: "Services", href: "/services" },
+  { label: "Showcase", href: "/work" },
   { label: "Contact", href: "/contact" },
 ];
 
@@ -18,15 +18,13 @@ export function Header() {
   const [open, setOpen] = useState(false);
 
   return (
-    <header className="sticky top-0 z-50 border-b border-blue-100/80 bg-[#F3F7FF]/90 backdrop-blur-md">
+    <header className="sticky top-0 z-50 border-b border-[#001A40]/8 bg-[#EFF4FD]/92 backdrop-blur-md">
       <div className="mx-auto flex h-20 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
-        {/* Exact 7creative Blue + Outline Wordmark */}
-        <Link href="/" className="text-2xl font-extrabold tracking-tight">
-          <span className="text-[#0066FF]">7</span>
+        <Link href="/" className="text-2xl font-bold tracking-tight">
+          <span className="text-[#0068FF]">7</span>
           <span className="wordmark-outline">kinetix</span>
         </Link>
 
-        {/* Centered Clean Nav with Top Electric-Blue Active Bar */}
         <nav className="hidden h-full items-center gap-8 md:flex">
           {NAV.map((n) => {
             const active = pathname === n.href;
@@ -34,14 +32,14 @@ export function Header() {
               <Link
                 key={n.href}
                 href={n.href}
-                className={`relative flex h-full items-center text-sm font-semibold transition ${
+                className={`relative flex h-full items-center text-[15px] font-medium transition ${
                   active
-                    ? "text-[#0066FF]"
-                    : "text-[#0F172A] hover:text-[#0066FF]"
+                    ? "text-[#0068FF]"
+                    : "text-[#001A40] hover:text-[#0068FF]"
                 }`}
               >
                 {active && (
-                  <span className="absolute top-0 right-0 left-0 h-[3px] bg-[#0066FF]" />
+                  <span className="absolute top-0 right-0 left-0 h-[3px] bg-[#0068FF]" />
                 )}
                 {n.label}
               </Link>
@@ -52,7 +50,7 @@ export function Header() {
         <div className="flex items-center gap-3">
           <Link
             href="/contact"
-            className="hidden rounded-full bg-[#0066FF] px-6 py-2.5 text-xs font-semibold text-white shadow-md shadow-blue-500/20 transition hover:bg-[#0052CC] sm:inline-block"
+            className="hidden rounded-full bg-[#0068FF] px-6 py-3 text-[14px] leading-none font-medium text-[#EFF4FD] transition hover:bg-[#0052CC] sm:inline-block"
           >
             Book a consultation
           </Link>
@@ -60,7 +58,7 @@ export function Header() {
             type="button"
             onClick={() => setOpen((o) => !o)}
             aria-label="Toggle menu"
-            className="rounded-lg border border-blue-200 p-2 text-[#0F172A] md:hidden"
+            className="rounded-lg border border-[#001A40]/15 p-2 text-[#001A40] md:hidden"
           >
             {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
           </button>
@@ -68,14 +66,14 @@ export function Header() {
       </div>
 
       {open && (
-        <div className="border-t border-blue-100 bg-white px-6 py-5 md:hidden">
+        <div className="border-t border-[#001A40]/10 bg-[#EFF4FD] px-6 py-5 md:hidden">
           <nav className="flex flex-col space-y-3">
             {NAV.map((n) => (
               <Link
                 key={n.href}
                 href={n.href}
                 onClick={() => setOpen(false)}
-                className="text-sm font-semibold text-[#0F172A]"
+                className="text-sm font-medium text-[#001A40]"
               >
                 {n.label}
               </Link>
