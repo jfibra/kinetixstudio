@@ -2,28 +2,62 @@ import Link from "next/link";
 
 export function Footer() {
   return (
-    <footer className="border-t border-blue-100 bg-white text-slate-600">
-      <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
-        <div className="flex flex-col justify-between gap-8 md:flex-row md:items-center">
-          <div>
-            <div className="text-2xl font-extrabold tracking-tight">
-              <span className="text-[#0066FF]">7</span>
+    <footer className="border-t border-[#001A40]/8 bg-[#EFF4FD] text-[#001A40]/70">
+      <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6 lg:px-8">
+        <div className="grid gap-10 md:grid-cols-12">
+          <div className="md:col-span-4">
+            <div className="text-2xl font-bold tracking-tight">
+              <span className="text-[#0068FF]">7</span>
               <span className="wordmark-outline">kinetix</span>
             </div>
-            <p className="mt-2 max-w-md text-sm text-slate-500">
-              Digital creative agency crafting flagship websites, brand systems,
-              and high-converting digital products.
+            <p className="mt-4 text-xs leading-relaxed text-[#001A40]/65">
+              Questions? Reach us<br />
+              Monday – Friday from 9 am to 6 pm
             </p>
+            <p className="mt-3 text-sm font-semibold text-[#001A40]">
+              +1 001 234 5678
+            </p>
+            <Link
+              href="/contact"
+              className="mt-4 inline-flex items-center gap-1.5 rounded-full border border-[#0068FF]/40 px-4 py-1.5 text-xs font-semibold text-[#0068FF] transition hover:bg-[#0068FF] hover:text-white"
+            >
+              Request for quote →
+            </Link>
           </div>
-          <div className="flex flex-wrap gap-6 text-sm font-semibold text-[#0F172A]">
-            <Link href="/work" className="hover:text-[#0066FF]">Showcase</Link>
-            <Link href="/services" className="hover:text-[#0066FF]">Services</Link>
-            <Link href="/about" className="hover:text-[#0066FF]">About</Link>
-            <Link href="/contact" className="hover:text-[#0066FF]">Contact</Link>
+
+          <div className="md:col-span-3">
+            <h4 className="text-xs font-semibold uppercase tracking-widest text-[#001A40]">
+              Company
+            </h4>
+            <ul className="mt-4 space-y-2.5 text-sm">
+              <li><Link href="/about" className="hover:text-[#0068FF]">About Studio</Link></li>
+              <li><Link href="/work" className="hover:text-[#0068FF]">Showcase</Link></li>
+              <li><Link href="/contact" className="hover:text-[#0068FF]">Contact</Link></li>
+            </ul>
+          </div>
+
+          <div className="md:col-span-3">
+            <h4 className="text-xs font-semibold uppercase tracking-widest text-[#001A40]">
+              Services
+            </h4>
+            <ul className="mt-4 space-y-2.5 text-sm">
+              <li><Link href="/services" className="hover:text-[#0068FF]">Websites &amp; Platforms</Link></li>
+              <li><Link href="/services" className="hover:text-[#0068FF]">Brand Identity</Link></li>
+              <li><Link href="/services" className="hover:text-[#0068FF]">Digital Marketing</Link></li>
+            </ul>
+          </div>
+
+          <div className="md:col-span-2">
+            <h4 className="text-xs font-semibold uppercase tracking-widest text-[#001A40]">
+              Studios
+            </h4>
+            <p className="mt-4 text-sm">Zurich, CH</p>
+            <p className="mt-1 text-sm">Brooklyn, NY</p>
           </div>
         </div>
-        <div className="mt-10 border-t border-slate-100 pt-6 text-xs text-slate-400">
-          © 2026 7kinetix Creative Agency (Demo Portfolio). All rights reserved.
+
+        <div className="mt-12 border-t border-[#001A40]/10 pt-6 text-[11px] uppercase tracking-wider text-[#001A40]/50">
+          © 2026 7kinetix Creative Agency (Portfolio Demo). All rights reserved.
         </div>
       </div>
     </footer>

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft } from "lucide-react";
+import { ArrowLeft, Check } from "lucide-react";
 import { CASES } from "@/data/studio";
 
 export function generateStaticParams() {
@@ -28,43 +28,46 @@ export default async function CaseDetailPage({
   if (!item) notFound();
 
   return (
-    <div className="py-16 lg:py-20">
+    <div className="bg-[#EFF4FD] py-16 lg:py-20">
       <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
         <Link
           href="/work"
-          className="mb-8 inline-flex items-center gap-2 font-code text-xs font-semibold uppercase tracking-widest hover:text-[#FF3D00]"
+          className="mb-8 inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-[#0068FF] hover:underline"
         >
-          <ArrowLeft className="h-4 w-4" /> Back to Work
+          <ArrowLeft className="h-4 w-4" /> Back to Showcase
         </Link>
 
-        <div className="font-code text-xs uppercase tracking-widest text-[#FF3D00]">
-          {item.index} / {item.client} / {item.year}
+        <div className="text-xs font-semibold uppercase tracking-widest text-[#0068FF]">
+          {item.client} · {item.discipline} · {item.year}
         </div>
-        <h1 className="mt-2 font-brutal text-4xl font-extrabold uppercase sm:text-6xl">
+        <h1 className="mt-2 text-4xl font-bold text-[#001A40] sm:text-5xl">
           {item.title}
         </h1>
 
-        <div className="mt-8 overflow-hidden border border-[#0D0D0D]">
+        <div className="mt-8 overflow-hidden rounded-2xl border border-[#001A40]/8 bg-white shadow-sm">
           <img src={item.image} alt={item.title} className="h-[440px] w-full object-cover" />
         </div>
 
         <div className="mt-10 grid gap-8 md:grid-cols-12">
-          <div className="md:col-span-7">
-            <h2 className="font-brutal text-2xl font-bold uppercase">Overview</h2>
-            <p className="mt-3 text-base leading-relaxed text-neutral-700">
+          <div className="rounded-2xl border border-[#001A40]/8 bg-white p-8 md:col-span-7">
+            <h2 className="text-2xl font-semibold text-[#001A40]">Overview</h2>
+            <p className="mt-3 text-base leading-relaxed text-[#001A40]/70">
               {item.summary}
             </p>
-            <div className="mt-6 border-l-4 border-[#FF3D00] bg-white p-5 font-code text-sm font-semibold">
+            <div className="mt-6 rounded-xl bg-[#EFF4FD] p-5 text-sm font-semibold text-[#0068FF]">
               Measured Outcome: {item.impact}
             </div>
           </div>
-          <div className="border border-[#0D0D0D] bg-white p-6 md:col-span-5">
-            <h3 className="font-code text-xs font-bold uppercase tracking-widest text-[#FF3D00]">
+          <div className="rounded-2xl border border-[#001A40]/8 bg-white p-8 md:col-span-5">
+            <h3 className="text-xs font-semibold uppercase tracking-widest text-[#0068FF]">
               Deliverables
             </h3>
-            <ul className="mt-4 space-y-2 text-sm font-medium">
+            <ul className="mt-4 space-y-3 text-sm font-medium text-[#001A40]">
               {item.deliverables.map((d) => (
-                <li key={d}>— {d}</li>
+                <li key={d} className="flex items-center gap-2.5">
+                  <Check className="h-4 w-4 text-[#0068FF]" />
+                  {d}
+                </li>
               ))}
             </ul>
           </div>

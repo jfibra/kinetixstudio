@@ -23,29 +23,34 @@ export default function ContactPage() {
   );
 
   return (
-    <div className="py-16 lg:py-20">
+    <div className="bg-[#EFF4FD] py-16 lg:py-20">
       <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
-        <h1 className="font-brutal text-5xl font-extrabold uppercase">
-          Scope Your Project
-        </h1>
-        <p className="mt-2 font-code text-xs text-neutral-600">
-          Interactive scope estimator (portfolio demo).
-        </p>
+        <div className="text-center">
+          <span className="text-xs font-semibold uppercase tracking-widest text-[#0068FF]">
+            Start a New Project
+          </span>
+          <h1 className="mt-2 text-4xl font-bold text-[#001A40] sm:text-5xl">
+            Scope Your Project
+          </h1>
+          <p className="mt-2 text-sm text-[#001A40]/70">
+            Interactive scope estimator (portfolio demo).
+          </p>
+        </div>
 
-        <div className="mt-10 border border-[#0D0D0D] bg-white p-8">
+        <div className="mt-10 rounded-2xl border border-[#001A40]/8 bg-white p-8 shadow-sm sm:p-10">
           {sent ? (
             <div className="py-8 text-center">
-              <CheckCircle2 className="mx-auto h-10 w-10 text-[#FF3D00]" />
-              <h2 className="mt-3 font-brutal text-3xl font-bold uppercase">
+              <CheckCircle2 className="mx-auto h-11 w-11 text-[#0068FF]" />
+              <h2 className="mt-3 text-2xl font-bold text-[#001A40]">
                 Brief Received
               </h2>
-              <p className="mt-2 text-sm text-neutral-600">
+              <p className="mt-2 text-sm text-[#001A40]/70">
                 Estimated scope: <strong>${estimate.toLocaleString()}</strong> ({selected.join(", ")}).
               </p>
               <button
                 type="button"
                 onClick={() => setSent(false)}
-                className="mt-6 bg-[#0D0D0D] px-6 py-3 font-code text-xs uppercase tracking-widest text-white"
+                className="mt-6 rounded-full bg-[#0068FF] px-7 py-3 text-xs font-semibold text-white"
               >
                 New Brief
               </button>
@@ -59,8 +64,8 @@ export default function ContactPage() {
               className="space-y-6"
             >
               <div>
-                <div className="font-code text-xs font-bold uppercase tracking-widest">
-                  Select Deliverables (Est. ${estimate.toLocaleString()})
+                <div className="text-xs font-semibold uppercase tracking-widest text-[#001A40]/70">
+                  Select Deliverables (Est. <span className="text-[#0068FF]">${estimate.toLocaleString()}</span>)
                 </div>
                 <div className="mt-3 grid gap-3 sm:grid-cols-2">
                   {SCOPES.map((s) => {
@@ -70,16 +75,14 @@ export default function ContactPage() {
                         key={s.label}
                         type="button"
                         onClick={() => toggle(s.label)}
-                        className={`flex justify-between border border-[#0D0D0D] p-4 font-code text-xs font-semibold uppercase ${
+                        className={`flex justify-between rounded-xl border p-4 text-xs font-semibold transition ${
                           on
-                            ? "bg-[#0D0D0D] text-[#F4F3EE]"
-                            : "bg-[#F4F3EE] text-[#0D0D0D]"
+                            ? "border-[#0068FF] bg-[#0068FF] text-white"
+                            : "border-[#001A40]/12 bg-[#EFF4FD]/60 text-[#001A40] hover:border-[#0068FF]"
                         }`}
                       >
                         <span>{s.label}</span>
-                        <span className={on ? "text-[#FF3D00]" : ""}>
-                          ${(s.cost / 1000).toFixed(0)}K
-                        </span>
+                        <span>${(s.cost / 1000).toFixed(0)}K</span>
                       </button>
                     );
                   })}
@@ -87,11 +90,11 @@ export default function ContactPage() {
               </div>
 
               <div className="grid gap-4 sm:grid-cols-2">
-                <input required placeholder="Your Name *" className="h-12 border border-[#0D0D0D] bg-[#F4F3EE] px-4 text-sm outline-none" />
-                <input required type="email" placeholder="Work Email *" className="h-12 border border-[#0D0D0D] bg-[#F4F3EE] px-4 text-sm outline-none" />
+                <input required placeholder="Your Name *" className="h-12 rounded-xl border border-[#001A40]/15 bg-[#EFF4FD]/50 px-4 text-sm text-[#001A40] outline-none focus:border-[#0068FF] focus:bg-white" />
+                <input required type="email" placeholder="Work Email *" className="h-12 rounded-xl border border-[#001A40]/15 bg-[#EFF4FD]/50 px-4 text-sm text-[#001A40] outline-none focus:border-[#0068FF] focus:bg-white" />
               </div>
-              <textarea rows={4} required placeholder="Tell us about your timeline and goals..." className="w-full border border-[#0D0D0D] bg-[#F4F3EE] p-4 text-sm outline-none" />
-              <button type="submit" className="h-13 w-full bg-[#FF3D00] font-code text-xs font-bold uppercase tracking-[0.2em] text-white transition hover:bg-[#0D0D0D]">
+              <textarea rows={4} required placeholder="Tell us about your timeline and goals..." className="w-full rounded-xl border border-[#001A40]/15 bg-[#EFF4FD]/50 p-4 text-sm text-[#001A40] outline-none focus:border-[#0068FF] focus:bg-white" />
+              <button type="submit" className="h-12 w-full rounded-full bg-[#0068FF] text-sm font-semibold text-white shadow-md shadow-blue-500/20 transition hover:bg-[#0052CC]">
                 Send Brief — Est. ${estimate.toLocaleString()}
               </button>
             </form>

@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { History, Share2, FolderCheck, UserCheck } from "lucide-react";
+import { History, Share2, FolderCheck, UserCheck, ArrowUpRight } from "lucide-react";
 import { CASES, SERVICES } from "@/data/studio";
 
 const PILLARS = [
@@ -13,19 +13,16 @@ export default function HomePage() {
   return (
     <>
       {/* Exact The7 Elementor Creative Light Hero (Sora 700 Uppercase + Centered Logo + Orbs) */}
-      <section className="relative flex min-h-[84vh] items-center justify-center overflow-hidden bg-[#EFF4FD] px-4 py-24 text-center">
-        {/* Soft Blue & Cyan Ambient Orbs matching reference */}
+      <section className="relative flex min-h-[82vh] items-center justify-center overflow-hidden bg-[#EFF4FD] px-4 py-24 text-center">
         <div className="pointer-events-none absolute top-1/2 left-[43%] h-[460px] w-[460px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#60A5FA]/42 blur-[95px]" />
         <div className="pointer-events-none absolute top-[64%] left-[60%] h-[340px] w-[340px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#67E8F9]/42 blur-[85px]" />
 
-        {/* Matte Floating 3D Spheres matching 7creative */}
         <div className="sphere-3d pointer-events-none absolute top-14 left-[13%] h-24 w-24 rounded-full sm:h-36 sm:w-36" />
         <div className="sphere-3d pointer-events-none absolute top-[54%] left-[22%] h-14 w-14 rounded-full" />
         <div className="sphere-3d pointer-events-none absolute top-[44%] right-[8%] h-28 w-28 rounded-full sm:h-44 sm:w-44" />
         <div className="sphere-3d pointer-events-none absolute bottom-10 right-[33%] h-20 w-20 rounded-full" />
 
         <div className="relative z-10 mx-auto max-w-4xl">
-          {/* Centered 7kinetix Brand Mark above Hero H1 */}
           <div className="text-3xl font-bold tracking-tight sm:text-4xl">
             <span className="text-[#0068FF]">7</span>
             <span className="wordmark-outline">kinetix</span>
@@ -47,7 +44,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Section 2: Exact "The last digital agency you'll ever need" + 4 Top-Bordered Pillars */}
+      {/* Section 2: "The last digital agency you'll ever need" + 4 Top-Bordered Pillars */}
       <section className="bg-[#EFF4FD] py-20 lg:py-24">
         <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
           <div className="mx-auto max-w-3xl text-center">
@@ -75,7 +72,7 @@ export default function HomePage() {
       </section>
 
       {/* Section 3: Our Expertise */}
-      <section className="bg-[#EFF4FD] py-20">
+      <section className="bg-[#EFF4FD] py-16">
         <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
           <div className="mx-auto max-w-2xl text-center">
             <h2 className="text-3xl font-semibold text-[#001A40] sm:text-[37px]">
@@ -91,7 +88,7 @@ export default function HomePage() {
             {SERVICES.map((s) => (
               <div
                 key={s.num}
-                className="rounded-2xl border border-[#001A40]/8 bg-white/80 p-7 transition hover:shadow-lg"
+                className="rounded-2xl border border-[#001A40]/8 bg-white p-7 shadow-xs transition hover:-translate-y-0.5 hover:shadow-lg"
               >
                 <span className="text-xs font-semibold text-[#0068FF]">{s.num}</span>
                 <h3 className="mt-3 text-lg font-semibold text-[#001A40]">{s.name}</h3>
@@ -102,16 +99,37 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Section 4: Selected Showcase */}
-      <section className="bg-white py-20 lg:py-24">
+      {/* Signature Floating Luminous CTA Card (7creative Light) */}
+      <section className="bg-[#EFF4FD] py-14">
+        <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
+          <div className="relative overflow-hidden rounded-2xl border border-white bg-gradient-to-r from-white via-[#E4F1FE] to-[#D7F5FC] p-8 shadow-xl shadow-blue-900/5 sm:p-12">
+            <div className="relative z-10 flex flex-col items-start justify-between gap-6 md:flex-row md:items-center">
+              <div>
+                <p className="text-sm font-semibold text-[#0068FF]">
+                  We&apos;re looking forward to start a new project
+                </p>
+                <h2 className="mt-1.5 text-2xl font-bold text-[#001A40] sm:text-3xl">
+                  Let&apos;s take your business to the next level!
+                </h2>
+              </div>
+              <Link
+                href="/contact"
+                className="inline-flex shrink-0 items-center gap-2 rounded-full bg-[#0068FF] px-7 py-3.5 text-xs font-semibold text-white shadow-md shadow-blue-500/25 transition hover:bg-[#0052CC]"
+              >
+                Request a call-back <ArrowUpRight className="h-4 w-4" />
+              </Link>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Section 4: Selected Cases */}
+      <section className="bg-[#EFF4FD] py-20 lg:py-24">
         <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-col items-center justify-between gap-4 sm:flex-row">
+          <div className="text-center">
             <h2 className="text-3xl font-semibold text-[#001A40] sm:text-[37px]">
-              Selected showcase
+              Selected cases
             </h2>
-            <Link href="/work" className="text-sm font-medium text-[#0068FF] hover:underline">
-              View all cases →
-            </Link>
           </div>
 
           <div className="mt-12 grid gap-8 md:grid-cols-2">
@@ -119,7 +137,7 @@ export default function HomePage() {
               <Link
                 key={c.slug}
                 href={`/work/${c.slug}`}
-                className="group overflow-hidden rounded-2xl border border-[#001A40]/8 bg-[#EFF4FD]/60 transition hover:shadow-xl"
+                className="group overflow-hidden rounded-2xl border border-[#001A40]/8 bg-white shadow-xs transition hover:shadow-xl"
               >
                 <div className="relative h-68 overflow-hidden">
                   <img
@@ -143,6 +161,15 @@ export default function HomePage() {
                 </div>
               </Link>
             ))}
+          </div>
+
+          <div className="mt-10 text-right">
+            <Link
+              href="/work"
+              className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-widest text-[#0068FF] hover:underline"
+            >
+              View all cases →
+            </Link>
           </div>
         </div>
       </section>
